@@ -1,0 +1,23 @@
+table 'Dim Account'
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Account Number]
+
+	column 'Account'
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Account]
+
+	partition 'Dim Account' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Account Number", INTEGER,
+				    "Account", STRING,
+				    { { 1, "1 Retiree" }, { 2, "2 COBRA" }, { 3, "3 Dependent life" } }
+				)

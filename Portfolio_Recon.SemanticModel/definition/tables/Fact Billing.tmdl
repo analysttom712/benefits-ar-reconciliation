@@ -1,0 +1,131 @@
+table 'Fact Billing'
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'First Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: First Name
+
+	column 'Last Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Name
+
+	column 'Medical'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Medical
+
+	column 'Dental'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Dental
+
+	column 'Total Premium'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Total Premium
+
+	column 'Payment Method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+	column 'Division'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Division
+
+	column 'Worker Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Worker Type
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Account Number
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Effective Date
+
+	column 'Age at Effective Date'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Age at Effective Date
+
+	column 'Medicare Eligible'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Medicare Eligible
+
+	column 'Dependent Turning 26'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dependent Turning 26
+
+	column 'Late Medicare Change' =
+			// Medicare eligible but still billed a pre-65 medical rate (the highest post-65 rate is 620.00)
+			IF (
+			    'Fact Billing'[Worker Type] = "Retiree"
+			        && 'Fact Billing'[Medicare Eligible] = "Yes"
+			        && 'Fact Billing'[Medical] > 620,
+			    "Yes",
+			    "No"
+			)
+		dataType: string
+		summarizeBy: none
+
+	column 'Late Age-Out' =
+			// After the month a child turns 26, dental should drop. Same dental as the flag month = late.
+			VAR FlagMonth =
+			    CALCULATE (
+			        MIN ( 'Fact Billing'[Report Month] ),
+			        ALLEXCEPT ( 'Fact Billing', 'Fact Billing'[Person Number] ),
+			        'Fact Billing'[Dependent Turning 26] = "Yes"
+			    )
+			VAR DentalAtFlag =
+			    LOOKUPVALUE (
+			        'Fact Billing'[Dental],
+			        'Fact Billing'[Person Number], 'Fact Billing'[Person Number],
+			        'Fact Billing'[Report Month], FlagMonth
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( FlagMonth )
+			            && 'Fact Billing'[Report Month] > FlagMonth
+			            && 'Fact Billing'[Dental] = DentalAtFlag,
+			        "Yes",
+			        "No"
+			    )
+		dataType: string
+		summarizeBy: none
+
+	partition 'Fact Billing' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadFolder("Premium Billing", "Premium Billing"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Person Number", Int64.Type}, {"Medical", Currency.Type}, {"Dental", Currency.Type}, {"Total Premium", Currency.Type}, {"Effective Date", type date}, {"Age at Effective Date", Int64.Type}}),
+				    Account = Table.AddColumn(Typed, "Account Number", each if [Worker Type] = "Retiree" then 1 else 2, Int64.Type)
+				in
+				    Account

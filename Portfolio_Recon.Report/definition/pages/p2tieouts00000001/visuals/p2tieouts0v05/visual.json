@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2tieouts0v05",
+  "position": {
+    "x": 16,
+    "y": 128,
+    "z": 500,
+    "width": 932,
+    "height": 392,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Month"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Dim Month.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: billing vs ledger detail"
+                }
+              },
+              "queryRef": "_Measures.Tie: billing vs ledger detail",
+              "nativeQueryRef": "Tie: billing vs ledger detail",
+              "displayName": "Billing vs detail"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: ledger detail vs billing"
+                }
+              },
+              "queryRef": "_Measures.Tie: ledger detail vs billing",
+              "nativeQueryRef": "Tie: ledger detail vs billing",
+              "displayName": "Detail vs billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: Vendor 1 deposit vs receipts"
+                }
+              },
+              "queryRef": "_Measures.Tie: Vendor 1 deposit vs receipts",
+              "nativeQueryRef": "Tie: Vendor 1 deposit vs receipts",
+              "displayName": "Vendor 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: Vendor 2 deposit vs receipts"
+                }
+              },
+              "queryRef": "_Measures.Tie: Vendor 2 deposit vs receipts",
+              "nativeQueryRef": "Tie: Vendor 2 deposit vs receipts",
+              "displayName": "Vendor 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: Internal ACH deposit vs receipts"
+                }
+              },
+              "queryRef": "_Measures.Tie: Internal ACH deposit vs receipts",
+              "nativeQueryRef": "Tie: Internal ACH deposit vs receipts",
+              "displayName": "Internal ACH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: check deposits vs payment log"
+                }
+              },
+              "queryRef": "_Measures.Tie: check deposits vs payment log",
+              "nativeQueryRef": "Tie: check deposits vs payment log",
+              "displayName": "Checks vs log"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Synthetic data: each column compares two sources; $0.00 means they agree'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

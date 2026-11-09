@@ -1,0 +1,22 @@
+expression DataFolder = "C:\benefits-ar-reconciliation\Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression fnLoadFolder =
+		// Combines the 12 monthly files in one report folder and adds Report Month from the file name.
+		(folder as text, sheet as text) as table =>
+		let
+		    Files = Folder.Files(DataFolder & "\" & folder),
+		    Xlsx = Table.SelectRows(Files, each [Extension] = ".xlsx" and not Text.StartsWith([Name], "~$")),
+		    Months = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"},
+		    // "March.xlsx" is March 2025; "January 2026.xlsx" carries its own year
+		    WithMonth = Table.AddColumn(Xlsx, "Report Month", each
+		        let
+		            Parts = Text.Split(Text.BeforeDelimiter([Name], "."), " "),
+		            Year = if List.Count(Parts) > 1 then Number.From(Parts{1}) else 2025
+		        in
+		            #date(Year, List.PositionOf(Months, Parts{0}) + 1, 1), type date),
+		    WithData = Table.AddColumn(WithMonth, "Data", each Excel.Workbook([Content], true){[Item = sheet, Kind = "Sheet"]}[Data]),
+		    Kept = Table.SelectColumns(WithData, {"Report Month", "Data"}),
+		    Columns = Table.ColumnNames(Kept{0}[Data]),
+		    Expanded = Table.ExpandTableColumn(Kept, "Data", Columns)
+		in
+		    Expanded

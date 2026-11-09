@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2tieouts0v03",
+  "position": {
+    "x": 950,
+    "y": 68,
+    "z": 300,
+    "width": 150,
+    "height": 56,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Account"
+                    }
+                  },
+                  "Property": "Account"
+                }
+              },
+              "queryRef": "Dim Account.Account",
+              "nativeQueryRef": "Account",
+              "displayName": "Account"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

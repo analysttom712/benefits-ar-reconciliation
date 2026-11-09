@@ -1,0 +1,61 @@
+table 'Fact Receipts'
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	column 'Source'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Source
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'First Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: First Name
+
+	column 'Last Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Name
+
+	column 'Premium Received'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Premium Received
+
+	column 'Draft Date'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Draft Date
+
+	column 'Draft Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Draft Month
+
+	partition 'Fact Receipts' = m
+		mode: import
+		source =
+				// The three receipt reports stacked into one table, with the source kept
+				let
+				    Vendor1 = Table.AddColumn(fnLoadFolder("Vendor 1", "Premium Received"), "Source", each "Vendor 1", type text),
+				    Vendor2 = Table.AddColumn(fnLoadFolder("Vendor 2", "Premium Received"), "Source", each "Vendor 2", type text),
+				    Internal = Table.AddColumn(fnLoadFolder("Internal ACH", "Premium Received"), "Source", each "Internal ACH", type text),
+				    Combined = Table.Combine({Vendor1, Vendor2, Internal}),
+				    Typed = Table.TransformColumnTypes(Combined, {{"Person Number", Int64.Type}, {"Premium Received", Currency.Type}, {"Draft Date", type date}}),
+				    // Vendors draft mid-month for next month's premium, so the deposit lands in the draft month
+				    DraftMonth = Table.AddColumn(Typed, "Draft Month", each Date.StartOfMonth([Draft Date]), type date)
+				in
+				    DraftMonth

@@ -1,0 +1,137 @@
+Synthetic,Person Number,First Name,Last Name,Event,Event Date,Correct Report Month,Report Month It Appeared,Months Late,Premium Billed In Error,Note
+Yes,4896,Carla,Sanders,New retiree added,2025-02-01,February,February,0,,
+Yes,9587,Diana,Myers,Death (prior year),2024-11-08,before January,February,1,352.5,should never have been on a 2025 report
+Yes,23721,Linda,Cook,Death,2025-01-25,February,February,0,0,
+Yes,29820,Andre,Cook,Surviving spouse added,2025-01-25,February,February,0,,spouse of 23721; coverage continues from the month after the death
+Yes,38723,Phyllis,Collins,New retiree added,2025-02-01,February,February,0,,
+Yes,49532,Karen,West,New retiree added,2025-02-01,February,February,0,,
+Yes,60685,Lawrence,Robinson,New retiree added,2025-02-01,February,February,0,,
+Yes,60685,Lawrence,Robinson,Turned 65: medical Pre-65 + Spouse -> Post-65 + Spouse,1960-02-18,February,February,0,,Medicare eligible from 02/01/2025
+Yes,62186,Clarence,Silva,New retiree added,2025-02-01,February,February,0,,
+Yes,79701,Randy,Romero,New retiree added,2025-02-01,February,February,0,,
+Yes,91636,Beverly,Gomez,Death,2025-01-27,February,February,0,0,
+Yes,98027,Jeremy,Marshall,New retiree added,2025-02-01,February,February,0,,
+Yes,3889,Lawrence,Sanders,New retiree added,2025-03-01,March,March,0,,
+Yes,5323,Harold,McDonald,Death,2025-02-02,March,March,0,0,
+Yes,19553,Aaron,Adams,Dependent aged out: dental + Child -> Single,2025-03-01,March,March,0,,
+Yes,34145,Lucille,McDonald,Surviving spouse added,2025-02-02,March,March,0,,spouse of 5323; coverage continues from the month after the death
+Yes,49168,Eleanor,Cruz,Turned 65: medical Pre-65 + Child -> None,1960-03-02,March,March,0,,Medicare eligible from 03/01/2025
+Yes,57859,Irene,Torres,Death (prior year),2024-12-03,January,March,2,85.0,should never have been on a 2025 report
+Yes,60524,Glenda,Morales,Death,2025-01-22,February,March,1,42.5,
+Yes,80886,Paula,Murphy,New retiree added,2025-03-01,March,March,0,,
+Yes,6365,Michelle,Campbell,Death,2025-02-24,March,April,1,85.0,
+Yes,28373,Marvin,Evans,Death,2025-03-21,April,April,0,0,
+Yes,32633,Benjamin,Reed,New retiree added,2025-04-01,April,April,0,,
+Yes,37865,Daniel,Thomas,Turned 65: medical Pre-65 + Child -> None,1960-02-08,February,April,2,,Medicare eligible from 02/01/2025
+Yes,38330,Kimberly,Watson,New retiree added,2025-04-01,April,April,0,,
+Yes,41633,Ruth,Watson,Turned 65: medical Pre-65 + Spouse -> Post-65 + Spouse,1960-04-29,April,April,0,,Medicare eligible from 04/01/2025
+Yes,44383,Kevin,Taylor,New retiree added,2025-04-01,April,April,0,,
+Yes,57469,Amber,Ramirez,Surviving spouse added,2025-02-25,March,April,1,,spouse of 77882; coverage continues from the month after the death
+Yes,69925,Diana,Patel,New retiree added,2025-04-01,April,April,0,,
+Yes,73910,Kevin,Jones,Dropped: coverage no longer needed,2025-03-01,March,April,1,1645.0,
+Yes,77882,Leonard,Ramirez,Death,2025-02-25,March,April,1,85.0,
+Yes,90380,Joel,Campbell,Surviving spouse added,2025-02-24,March,April,1,,spouse of 6365; coverage continues from the month after the death
+Yes,7130,Terry,Simmons,Dependent aged out: dental + Child -> Single,2025-02-01,February,May,3,,
+Yes,23040,Dale,Patel,Dropped: coverage no longer needed,2025-03-01,March,May,2,3290.0,
+Yes,30389,Jennifer,Owens,Retro-canceled for nonpayment (adjustment not made),2025-02-01,February,May,3,4935.0,canceled back to February; billed through April; reversal never posted
+Yes,49055,Ruby,Martin,Death (prior year),2024-12-10,January,May,4,2820.0,should never have been on a 2025 report
+Yes,55957,Johnny,Foster,Turned 65: medical Pre-65 + Spouse -> None,1960-05-11,May,May,0,,Medicare eligible from 05/01/2025
+Yes,60406,Todd,Watson,New retiree added,2025-05-01,May,May,0,,
+Yes,65346,Norma,Graham,New retiree added,2025-05-01,May,May,0,,
+Yes,65346,Norma,Graham,Turned 65: medical Pre-65 + Child -> None,1960-05-17,May,May,0,,Medicare eligible from 05/01/2025
+Yes,67989,Derek,Garcia,New retiree added,2025-05-01,May,May,0,,
+Yes,70658,Heather,Simpson,Dropped: coverage no longer needed,2025-05-01,May,May,0,0,
+Yes,72699,Virginia,Moreno,Death,2025-02-18,March,May,2,1410.0,
+Yes,7037,Heather,Lee,Death,2025-01-15,February,June,4,340.0,
+Yes,8371,Cheryl,Fisher,New retiree added,2025-06-01,June,June,0,,
+Yes,18110,Aaron,Rivera,Retro-canceled for nonpayment (adjustment not made),2025-04-01,April,June,2,85.0,canceled back to April; billed through May; reversal never posted
+Yes,23119,Bryan,Nelson,Dependent aged out: dental Family -> + Spouse,2025-06-01,June,June,0,,
+Yes,41633,Ruth,Watson,Retro-canceled for nonpayment (adjustment not made),2025-04-01,April,June,2,1410.0,canceled back to April; billed through May; reversal never posted
+Yes,50300,Kathleen,Baker,Death,2025-04-23,May,June,1,42.5,
+Yes,54978,Marie,Peterson,New retiree added,2025-06-01,June,June,0,,
+Yes,66767,William,Nelson,Dropped: coverage no longer needed,2025-06-01,June,June,0,0,
+Yes,77344,Ryan,Lee,Death,2025-05-25,June,June,0,0,
+Yes,92507,Clarence,Guzman,Turned 65: medical Pre-65 Single -> None,1960-06-16,June,June,0,,Medicare eligible from 06/01/2025
+Yes,96193,Daniel,Gray,Dropped: coverage no longer needed,2025-06-01,June,June,0,0,
+Yes,98208,Vernon,Young,New retiree added,2025-06-01,June,June,0,,
+Yes,3426,Frances,Tran,Death,2025-05-19,June,July,1,85.0,
+Yes,22421,Jerry,Bailey,Death,2025-05-26,June,July,1,85.0,
+Yes,22559,Roger,Dixon,Dropped: coverage no longer needed,2025-07-01,July,July,0,0,
+Yes,38265,Dale,Jordan,Death,2025-06-20,July,July,0,0,
+Yes,42313,Fred,Fisher,Retro-canceled for nonpayment (adjustment not made),2025-04-01,April,July,3,2467.5,canceled back to April; billed through June; reversal never posted
+Yes,63361,Jonathan,Harris,Death,2025-04-04,May,July,2,85.0,
+Yes,72085,Jerry,Simmons,New retiree added,2025-07-01,July,July,0,,
+Yes,85678,Carla,Moore,Dependent aged out: dental + Child -> Single,2025-06-01,June,July,1,,
+Yes,86290,Jeffrey,Tran,Surviving spouse added,2025-05-19,June,July,1,,spouse of 3426; coverage continues from the month after the death
+Yes,97888,Kathleen,Bailey,Surviving spouse added,2025-05-26,June,July,1,,spouse of 22421; coverage continues from the month after the death
+Yes,98251,Grace,Ward,Dependent aged out: dental + Child -> Single,2025-06-01,June,July,1,,
+Yes,3249,Nancy,Scott,Death,2025-07-06,August,August,0,0,
+Yes,6620,Jessica,Sanchez,Dropped: coverage no longer needed,2025-07-01,July,August,1,352.5,
+Yes,7130,Terry,Simmons,Turned 65: medical Pre-65 + Child -> Post-65 Single,1960-08-31,August,August,0,,Medicare eligible from 08/01/2025
+Yes,14855,Timothy,Young,Dropped: coverage no longer needed,2025-08-01,August,August,0,0,
+Yes,15387,Karen,Gordon,Death,2025-07-23,August,August,0,0,
+Yes,23257,Janet,Scott,Surviving spouse added,2025-07-06,August,August,0,,spouse of 3249; coverage continues from the month after the death
+Yes,23418,Melissa,Adams,Death,2025-04-18,May,August,3,1057.5,
+Yes,33267,Michelle,Peterson,Retro-canceled for nonpayment (adjustment not made),2025-05-01,May,August,3,127.5,canceled back to May; billed through July; reversal never posted
+Yes,34099,Brandon,Castillo,Death,2025-03-28,April,August,4,170.0,
+Yes,35217,Louise,Herrera,Death,2025-07-21,August,August,0,0,
+Yes,37629,Angela,Scott,Death,2025-06-22,July,August,1,85.0,
+Yes,37865,Daniel,Thomas,Retro-canceled for nonpayment (adjustment not made),2025-05-01,May,August,3,288.0,canceled back to May; billed through July; reversal never posted
+Yes,84846,Frances,Perry,New retiree added,2025-08-01,August,August,0,,
+Yes,88773,Tracy,Hunter,Death,2025-06-13,July,August,1,42.5,
+Yes,89668,Leonard,Ruiz,Retro-canceled for nonpayment (adjustment not made),2025-05-01,May,August,3,4248.0,canceled back to May; billed through July; reversal never posted
+Yes,99975,Steven,Brown,Death,2025-07-25,August,August,0,0,
+Yes,11135,Clara,Morgan,Retro-canceled for nonpayment (adjustment not made),2025-06-01,June,September,3,127.5,canceled back to June; billed through August; reversal never posted
+Yes,21199,Andre,Tucker,Surviving spouse added,2025-06-23,July,September,2,,spouse of 39672; coverage continues from the month after the death
+Yes,22492,Melissa,Wilson,New retiree added,2025-09-01,September,September,0,,
+Yes,30372,Peter,Campbell,Death,2025-08-15,September,September,0,0,
+Yes,39672,Gordon,Tucker,Death,2025-06-23,July,September,2,170.0,
+Yes,48989,Nicholas,West,Dropped: coverage no longer needed,2025-09-01,September,September,0,0,
+Yes,78892,Brandon,Sanders,Turned 65: medical Pre-65 Single -> None,1960-09-18,September,September,0,,Medicare eligible from 09/01/2025
+Yes,87804,Vincent,Cox,Dependent aged out: dental Family -> + Spouse,2025-08-01,August,September,1,,
+Yes,89978,Catherine,Green,New retiree added,2025-09-01,September,September,0,,
+Yes,90654,Joel,Sullivan,Turned 65: medical Pre-65 Single -> None,1960-08-09,August,September,1,,Medicare eligible from 08/01/2025
+Yes,94092,George,Porter,Retro-canceled for nonpayment (adjustment not made),2025-07-01,July,September,2,4556.0,canceled back to July; billed through August; reversal never posted
+Yes,2496,Donald,Tucker,Dependent aged out: dental Family -> + Spouse,2025-10-01,October,October,0,,
+Yes,23119,Bryan,Nelson,Turned 65: medical Pre-65 Family -> Post-65 + Spouse,1960-10-12,October,October,0,,Medicare eligible from 10/01/2025
+Yes,25288,Debra,Gomez,Death,2025-07-17,August,October,2,170.0,
+Yes,34038,Peggy,West,Turned 65: medical Pre-65 + Spouse -> None,1960-10-07,October,October,0,,Medicare eligible from 10/01/2025
+Yes,34983,Kevin,McDonald,New retiree added,2025-10-01,October,October,0,,
+Yes,37509,Gene,Vasquez,Death,2025-06-12,July,October,3,127.5,
+Yes,37543,Abigail,Cruz,New retiree added,2025-10-01,October,October,0,,
+Yes,42150,Louise,Gomez,Surviving spouse added,2025-07-17,August,October,2,,spouse of 25288; coverage continues from the month after the death
+Yes,66545,Louise,Gordon,Dropped: coverage no longer needed,2025-10-01,October,October,0,0,
+Yes,71586,Benjamin,Simpson,New retiree added,2025-10-01,October,October,0,,
+Yes,74267,Brenda,Russell,Turned 65: medical Pre-65 Single -> None,1960-09-14,September,October,1,,Medicare eligible from 09/01/2025
+Yes,82479,Wanda,Rodriguez,Dropped: coverage no longer needed,2025-08-01,August,October,2,1645.0,
+Yes,3889,Lawrence,Sanders,Turned 65: medical Pre-65 Single -> None,1960-10-16,October,November,1,,Medicare eligible from 10/01/2025
+Yes,14466,Derek,Mendez,Retro-canceled for nonpayment (adjustment not made),2025-09-01,September,November,2,170.0,canceled back to September; billed through October; reversal never posted
+Yes,15977,Irene,Sanders,Dropped: coverage no longer needed,2025-11-01,November,November,0,0,
+Yes,16226,Judy,Turner,Death,2025-10-24,November,November,0,0,
+Yes,20574,Charles,Castillo,Turned 65: medical Pre-65 Single -> None,1960-11-07,November,November,0,,Medicare eligible from 11/01/2025
+Yes,20996,Vanessa,Harrison,Turned 65: medical Pre-65 + Child -> None,1960-11-23,November,November,0,,Medicare eligible from 11/01/2025
+Yes,29870,Henry,Thompson,New retiree added,2025-11-01,November,November,0,,
+Yes,42146,Phyllis,McDonald,Dependent aged out: dental + Child -> Single,2025-10-01,October,November,1,,
+Yes,42259,Peggy,Sanchez,Dependent aged out: dental Family -> + Spouse,2025-11-01,November,November,0,,
+Yes,48763,Deborah,Turner,Surviving spouse added,2025-10-24,November,November,0,,spouse of 16226; coverage continues from the month after the death
+Yes,52606,Andre,Smith,Dropped: coverage no longer needed,2025-11-01,November,November,0,0,
+Yes,74729,Mark,Hall,Dropped: coverage no longer needed,2025-10-01,October,November,1,705.0,
+Yes,75499,Martha,Ward,New retiree added,2025-11-01,November,November,0,,
+Yes,9672,Lori,Patel,Death,2025-09-27,October,December,2,170.0,
+Yes,15155,Diana,Gutierrez,Turned 65: medical Pre-65 Single -> Post-65 Single,1960-12-12,December,December,0,,Medicare eligible from 12/01/2025
+Yes,21159,Earl,James,Turned 65: medical Pre-65 + Spouse -> None,1960-12-29,December,December,0,,Medicare eligible from 12/01/2025
+Yes,34507,Kevin,Rogers,Death,2025-11-06,December,December,0,0,
+Yes,55327,Samuel,Roberts,Dropped: coverage no longer needed,2025-11-01,November,December,1,705.0,
+Yes,55973,Bonnie,Nelson,Death,2025-10-21,November,December,1,705.0,
+Yes,58085,Melissa,Munoz,Death,2025-10-06,November,December,1,42.5,
+Yes,59190,Eleanor,Hunter,Death,2025-08-05,September,December,3,2115.0,
+Yes,63315,Amy,Lee,New retiree added,2025-12-01,December,December,0,,
+Yes,65001,Wanda,Jones,Turned 65: medical Pre-65 Single -> Post-65 Single,1960-12-05,December,December,0,,Medicare eligible from 12/01/2025
+Yes,69083,Linda,Harris,Death,2025-10-16,November,December,1,42.5,
+Yes,72418,Daniel,Jimenez,Death,2025-11-17,December,December,0,0,
+Yes,79097,Brittany,Wells,New retiree added,2025-12-01,December,December,0,,
+Yes,84750,Jonathan,Ortiz,Dropped: coverage no longer needed,2025-12-01,December,December,0,0,
+Yes,86943,Ashley,Sanders,Dependent aged out: dental Family -> + Spouse,2025-12-01,December,December,0,,
+Yes,97016,Michelle,Ellis,Dropped: coverage no longer needed,2025-12-01,December,December,0,0,
+Yes,28080,Bradley,Gomez,Death,2025-12-02,after December,after December,0,0,
+Yes,47863,Tracy,Price,Death,2025-12-26,after December,after December,0,0,

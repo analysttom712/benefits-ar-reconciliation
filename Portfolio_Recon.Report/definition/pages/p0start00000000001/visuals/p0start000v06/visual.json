@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p0start000v06",
+  "position": {
+    "x": 16,
+    "y": 206,
+    "z": 600,
+    "width": 610,
+    "height": 498,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What each page answers",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Roll-forward  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Does opening + activity = ending for each account and month?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Tie-outs  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Do billing, the ledger detail, each vendor and the payment log agree with the GL?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Exceptions  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Who doesn't tie, why, and what to do next.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Medicare and age-outs  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Who was billed a rate that should already have changed?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Load checks  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Did every report load for every month? Check this first.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A24"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A good monthly routine",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1.  Load checks: every report shows rows for the month.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2.  Roll-forward: the check column reads $0.00.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3.  Tie-outs: everything is $0.00 except check timing.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4.  Exceptions: work the list from the top, by cause.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

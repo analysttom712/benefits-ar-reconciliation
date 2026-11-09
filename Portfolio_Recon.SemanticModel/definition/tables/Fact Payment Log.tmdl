@@ -1,0 +1,57 @@
+table 'Fact Payment Log'
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'First Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: First Name
+
+	column 'Last Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Name
+
+	column 'Account Number Affected'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Account Number Affected
+
+	column 'Action'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action
+
+	column 'Date'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Amount'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	partition 'Fact Payment Log' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\Payment Log.xlsx"), true),
+				    Sheet = Source{[Item = "Payment Log", Kind = "Sheet"]}[Data],
+				    Typed = Table.TransformColumnTypes(Sheet, {{"Person Number", Int64.Type}, {"Account Number Affected", Int64.Type}, {"Date", type date}, {"Amount", Currency.Type}}),
+				    Month = Table.AddColumn(Typed, "Report Month", each Date.StartOfMonth([Date]), type date)
+				in
+				    Month

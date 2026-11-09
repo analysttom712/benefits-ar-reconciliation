@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table 'Dim Person'
+ref table 'Dim Dependent'
+ref table 'Dim Month'
+ref table 'Dim Account'
+ref table 'Fact Billing'
+ref table 'Fact Receipts'
+ref table 'Fact Payment Log'
+ref table 'Fact Ledger Detail'
+ref table 'Fact Ledger Postings'
+ref table 'Fact Person Month'
+ref table '_Measures'

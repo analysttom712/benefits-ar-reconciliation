@@ -1,0 +1,91 @@
+Synthetic,Person Number,First Name,Last Name,Item,Date,Amount,Note
+Yes,16583,Crystal,Kelly,Check,2024-12-18,1020.0,2025 annual premium paid in December 2024
+Yes,24926,Joe,Jones,Check,2025-01-15,510.0,2025 annual premium
+Yes,55949,Gloria,Wallace,Check,2025-01-10,510.0,2025 annual premium
+Yes,62669,Julie,Lopez,Check,2025-01-10,4230.0,2025 annual premium
+Yes,95406,Mark,Chen,Check,2025-01-24,8460.0,2025 annual premium
+Yes,30389,Jennifer,Owens,Missed checks,,,no checks from February; retro-canceled back to February in May
+Yes,88175,Ronald,Henry,Off-cycle,2025-08-11,85.0,"July check came late, paid with August"
+Yes,15134,Harry,Butler,Off-cycle,2025-05-17,85.0,"April check came late, paid with May"
+Yes,14466,Derek,Mendez,Missed checks,,,no checks from September; retro-canceled back to September in November
+Yes,11135,Clara,Morgan,Missed checks,,,no checks from June; retro-canceled back to June in September
+Yes,81907,Crystal,Diaz,Off-cycle,2025-09-22,705.0,"August check came late, paid with September"
+Yes,42313,Fred,Fisher,Missed checks,,,no checks from April; retro-canceled back to April in July
+Yes,94092,George,Porter,Missed checks,,,no checks from July; retro-canceled back to July in September
+Yes,37865,Daniel,Thomas,Missed checks,,,no checks from May; retro-canceled back to May in August
+Yes,42146,Phyllis,McDonald,Off-cycle,2025-04-17,2832.0,"March check came late, paid with April"
+Yes,19816,Dorothy,Scott,Off-cycle,2025-06-17,1645.0,"May check came late, paid with June"
+Yes,89668,Leonard,Ruiz,Missed checks,,,no checks from May; retro-canceled back to May in August
+Yes,89604,George,Walker,Off-cycle,2025-03-12,170.0,"February check came late, paid with March"
+Yes,41633,Ruth,Watson,Return,2025-04-26,-705.0,draft returned; retro-canceled back to April
+Yes,41633,Ruth,Watson,Return,2025-05-13,-705.0,draft returned; retro-canceled back to April
+Yes,18110,Aaron,Rivera,Return,2025-04-20,-42.5,draft returned; retro-canceled back to April
+Yes,18110,Aaron,Rivera,Return,2025-05-08,-42.5,draft returned; retro-canceled back to April
+Yes,33267,Michelle,Peterson,Return,2025-05-25,-42.5,draft returned; retro-canceled back to May
+Yes,33267,Michelle,Peterson,Return,2025-06-25,-42.5,draft returned; retro-canceled back to May
+Yes,33267,Michelle,Peterson,Return,2025-07-07,-42.5,draft returned; retro-canceled back to May
+Yes,9285,Jean,Powell,Return,2025-01-15,-822.5,draft returned in January
+Yes,9285,Jean,Powell,Off-cycle,2025-02-23,822.5,returned January draft paid again
+Yes,40001,Anthony,Medina,Return,2025-02-03,-42.5,draft returned in February
+Yes,40001,Anthony,Medina,Off-cycle,2025-03-04,42.5,returned February draft paid again
+Yes,47134,Brenda,Graham,Return,2025-05-23,-42.5,draft returned in May
+Yes,47134,Brenda,Graham,Off-cycle,2025-06-26,42.5,returned May draft paid again
+Yes,70107,Kathleen,Ramirez,Return,2025-10-09,-42.5,draft returned in October
+Yes,70107,Kathleen,Ramirez,Off-cycle,2025-11-14,42.5,returned October draft paid again
+Yes,17408,Jeffrey,Miller,Return,2025-01-20,-85.0,draft returned in January
+Yes,17408,Jeffrey,Miller,Off-cycle,2025-02-03,85.0,returned January draft paid again
+Yes,54675,Edward,Silva,Return,2025-05-02,-822.5,draft returned in May
+Yes,54675,Edward,Silva,Off-cycle,2025-06-12,822.5,returned May draft paid again
+Yes,5426,Jason,Jackson,Return,2025-02-20,-85.0,draft returned in February
+Yes,5426,Jason,Jackson,Off-cycle,2025-03-09,85.0,returned February draft paid again
+Yes,19776,Adrian,Cook,Return,2025-01-06,-352.5,draft returned in January
+Yes,19776,Adrian,Cook,Off-cycle,2025-02-07,352.5,returned January draft paid again
+Yes,42020,Phyllis,Rogers,Return,2025-08-06,-859.35,accidental Internal ACH draft in July (pays by check) returned
+Yes,22421,Jerry,Bailey,Reimbursement owed (not issued),,85.0,drafted on June 20 for July; removal found 06/24; still open at 12/31/2025
+Yes,16226,Judy,Turner,Refund,2025-12-16,-85.0,refunded the payer: drafted on October 20 for November; removal found 10/22
+Yes,77882,Leonard,Ramirez,Refund,2025-05-23,-85.0,refunded the payer: drafted on March 20 for April; removal found 03/26
+Yes,3426,Frances,Tran,Refund,2025-07-23,-85.0,refunded the payer: drafted on June 20 for July; removal found 06/25
+Yes,25288,Debra,Gomez,Refund,2025-11-12,-85.0,refunded the payer: drafted on September 20 for October; removal found 09/22
+Yes,6365,Michelle,Campbell,Refund,2025-05-08,-85.0,refunded the payer: drafted on March 20 for April; removal found 03/21
+Yes,55973,Bonnie,Nelson,Refund,2025-12-18,-705.0,refunded the payer: drafted on November 20 for December; removal found 11/28
+Yes,30372,Peter,Campbell,Reimbursement owed (not issued),,85.0,drafted on August 20 for September; removal found 08/28; still open at 12/31/2025
+Yes,37629,Angela,Scott,Refund,2025-08-26,-85.0,refunded the payer: drafted on July 20 for August; removal found 07/19
+Yes,28373,Marvin,Evans,Refund,2025-04-14,-42.5,refunded the payer: drafted on March 20 for April; removal found 03/16
+Yes,37509,Gene,Vasquez,Reimbursement owed (not issued),,42.5,drafted on September 20 for October; removal found 09/19; still open at 12/31/2025
+Yes,55327,Samuel,Roberts,Reimbursement owed (not issued),,705.0,drafted on November 20 for December; removal found 11/21; still open at 12/31/2025
+Yes,73910,Kevin,Jones,Refund,2025-05-24,-1645.0,refunded the payer: drafted on March 20 for April; removal found 03/22
+Yes,15977,Irene,Sanders,Refund,2025-12-13,-85.0,refunded the payer: drafted on October 20 for November; removal found 10/21
+Yes,97016,Michelle,Ellis,Refund,2025-12-12,-822.5,refunded the payer: drafted on November 20 for December; removal found 11/17
+Yes,74729,Mark,Hall,Reimbursement owed (not issued),,705.0,drafted on October 20 for November; removal found 10/26; still open at 12/31/2025
+Yes,48989,Nicholas,West,Reimbursement owed (not issued),,42.5,drafted on August 20 for September; removal found 08/27; still open at 12/31/2025
+Yes,23040,Dale,Patel,Reimbursement owed (not issued),,1645.0,drafted on April 20 for May; removal found 04/16; still open at 12/31/2025
+Yes,55973,Bonnie,Nelson,Refund,2025-12-16,-705.0,Death: 1 month(s) overbilled
+Yes,85678,Carla,Moore,Refund,2025-08-02,-593.5,Dependent aged out: dental + Child -> Single: 1 month(s) overbilled
+Yes,6365,Michelle,Campbell,Planted: refund not yet issued,,85.0,Death: still open at 12/31/2025
+Yes,98251,Grace,Ward,Refund,2025-09-18,-593.5,Dependent aged out: dental + Child -> Single: 1 month(s) overbilled
+Yes,50300,Kathleen,Baker,Planted: refund not yet issued,,42.5,Death: still open at 12/31/2025
+Yes,34099,Brandon,Castillo,Refund,2025-10-17,-170.0,Death: 4 month(s) overbilled
+Yes,37629,Angela,Scott,Planted: refund not yet issued,,85.0,Death: still open at 12/31/2025
+Yes,60524,Glenda,Morales,Refund,2025-04-13,-42.5,Death: 1 month(s) overbilled
+Yes,57859,Irene,Torres,Refund,2025-05-05,-85.0,Death (prior year): 2 month(s) overbilled
+Yes,7037,Heather,Lee,Planted: refund not yet issued,,340.0,Death: still open at 12/31/2025
+Yes,90654,Joel,Sullivan,Refund,2025-11-08,-780.0,Turned 65: medical Pre-65 Single -> None: 1 month(s) overbilled
+Yes,7130,Terry,Simmons,Refund,2025-07-09,-1780.5,Dependent aged out: dental + Child -> Single: 3 month(s) overbilled
+Yes,87804,Vincent,Cox,Planted: refund not yet issued,,633.0,Dependent aged out: dental Family -> + Spouse: still open at 12/31/2025
+Yes,58085,Melissa,Munoz,Refund,2025-12-08,-42.5,Death: 1 month(s) overbilled
+Yes,49055,Ruby,Martin,Refund,2025-05-07,-2820.0,Death (prior year): 4 month(s) overbilled
+Yes,72699,Virginia,Moreno,Planted: refund not yet issued,,1410.0,Death: still open at 12/31/2025
+Yes,3426,Frances,Tran,Refund,2025-08-12,-85.0,Death: 1 month(s) overbilled
+Yes,69083,Linda,Harris,Refund,2025-12-21,-42.5,Death: 1 month(s) overbilled
+Yes,74267,Brenda,Russell,Planted: refund not yet issued,,780.0,Turned 65: medical Pre-65 Single -> None: still open at 12/31/2025
+Yes,37509,Gene,Vasquez,Refund,2025-10-21,-127.5,Death: 3 month(s) overbilled
+Yes,22421,Jerry,Bailey,Refund,2025-08-13,-85.0,Death: 1 month(s) overbilled
+Yes,9672,Lori,Patel,Planted: refund not yet issued,,170.0,Death: still open at 12/31/2025
+Yes,23418,Melissa,Adams,Planted: refund not yet issued,,1057.5,Death: still open at 12/31/2025
+Yes,63361,Jonathan,Harris,Planted: refund not yet issued,,85.0,Death: still open at 12/31/2025
+Yes,39672,Gordon,Tucker,Planted: refund not yet issued,,170.0,Death: still open at 12/31/2025
+Yes,77882,Leonard,Ramirez,Refund,2025-04-16,-85.0,Death: 1 month(s) overbilled
+Yes,9587,Diana,Myers,Refund,2025-04-09,-352.5,Death (prior year): 1 month(s) overbilled
+Yes,25288,Debra,Gomez,Planted: refund not yet issued,,170.0,Death: still open at 12/31/2025
+Yes,3889,Lawrence,Sanders,Refund,2025-12-05,-780.0,Turned 65: medical Pre-65 Single -> None: 1 month(s) overbilled
+Yes,84846,Frances,Perry,Short-paid check,2025-12-09,59.0,check came in 26.00 less than billed; balance still owed

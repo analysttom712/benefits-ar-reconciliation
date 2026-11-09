@@ -1,0 +1,188 @@
+table 'Fact Person Month'
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	column 'Worker Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Worker Type
+
+	column 'Payment Method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Account Number
+
+	column 'Billed'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Billed
+
+	column 'Drafted'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Drafted
+
+	column 'Log Paid'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Log Paid
+
+	column 'Off-cycle'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Off-cycle
+
+	column 'Returns'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Returns
+
+	column 'Dependent Life'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Dependent Life
+
+	column 'GL Billed'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: GL Billed
+
+	column 'Last Billed Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Last Billed Month
+
+	column 'Paid'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Paid
+
+	column 'Difference'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Difference
+
+	column 'Cause' =
+			VAR DateOfDeath = RELATED ( 'Dim Person'[Date of Death] )
+			VAR Billed = 'Fact Person Month'[Billed]
+			VAR Paid = 'Fact Person Month'[Paid]
+			VAR Diff = ROUND ( 'Fact Person Month'[Difference], 2 )
+			VAR DepLife = 'Fact Person Month'[Dependent Life]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        'Fact Person Month'[Report Month] > DATE ( 2025, 12, 31 ), "Prepaid next year",
+			        Billed > 0 && NOT ISBLANK ( DateOfDeath ) && 'Fact Person Month'[Report Month] > EOMONTH ( DateOfDeath, 0 ), "Billed after death",
+			        Billed > 0 && 'Fact Person Month'[GL Billed] = 0, "Costing not keyed (GL missing)",
+			        Billed > 0 && Paid <= 0 && 'Fact Person Month'[Last Billed Month] < DATE ( 2025, 12, 1 )
+			            && 'Fact Person Month'[Payment Method] <> "Annual payment", "Retro-canceled, not adjusted",
+			        Billed = 0 && 'Fact Person Month'[Drafted] > 0, "Drafted after removal",
+			        'Fact Person Month'[Drafted] > 0 && 'Fact Person Month'[Payment Method] = "Monthly check", "Drafted in error",
+			        'Fact Person Month'[Payment Method] = "Annual payment", "Annual payment (timing)",
+			        Billed = 0 && Paid > 0, "Received, not billed",
+			        'Fact Person Month'[Returns] < 0 && Diff < 0, "Returned draft",
+			        Diff = 0, "Ties",
+			        ROUND ( Diff - DepLife, 2 ) = 0, "Dependent life in receipt",
+			        'Fact Person Month'[Off-cycle] > 0 && Diff > 0, "Off-cycle catch-up",
+			        Paid = 0 && Billed > 0, "Missed payment",
+			        Diff < 0, "Short or unpaid",
+			        Diff > 0, "Overpaid",
+			        "Review"
+			    )
+		dataType: string
+		summarizeBy: none
+
+	column 'Next Step' =
+			SWITCH (
+			    'Fact Person Month'[Cause],
+			    "Billed after death", "Retro adjustment; refund due",
+			    "Drafted in error", "Return the draft",
+			    "Drafted after removal", "Refund the payer",
+			    "Costing not keyed (GL missing)", "Post the missing billing; correct the setup",
+			    "Retro-canceled, not adjusted", "Post the retro reversal",
+			    "Prepaid next year", "None: 2026 premium",
+			    "Annual payment (timing)", "Check the yearly total",
+			    "Received, not billed", "Find out why; refund or bill",
+			    "Returned draft", "Collect, or cancel",
+			    "Dependent life in receipt", "None: belongs in account 3",
+			    "Off-cycle catch-up", "None: catch-up payment",
+			    "Missed payment", "Collect, or cancel",
+			    "Short or unpaid", "Collect the balance",
+			    "Overpaid", "Apply or refund",
+			    "Ties", "None",
+			    "Review"
+			)
+		dataType: string
+		summarizeBy: none
+
+	column 'Needs Action' =
+			IF ( 'Fact Person Month'[Cause] IN { "Ties", "Dependent life in receipt", "Off-cycle catch-up", "Annual payment (timing)", "Prepaid next year" }, "No", "Yes" )
+		dataType: string
+		summarizeBy: none
+
+	partition 'Fact Person Month' = m
+		mode: import
+		source =
+				// One row per person per month: billed vs everything received, from every source.
+				// The joins are full outer, so someone missing from either side still shows up.
+				let
+				    Keys = {"Person Number", "Report Month"},
+				    Billed = Table.Group(#"Fact Billing", Keys, {
+				        {"Billed", each List.Sum([Total Premium]), Currency.Type},
+				        {"Worker Type", each List.First([Worker Type]), type text},
+				        {"Payment Method", each List.First([Payment Method]), type text}}),
+				    Drafted = Table.Group(#"Fact Receipts", Keys, {{"Drafted", each List.Sum([Premium Received]), Currency.Type}}),
+				    Log2025 = Table.SelectRows(#"Fact Payment Log", each Date.Year([Date]) = 2025 and [Action] <> "Refund"),
+				    Logged = Table.Group(Log2025, Keys, {
+				        {"Log Paid", each List.Sum(Table.SelectRows(_, each [Action] = "Check")[Amount]), Currency.Type},
+				        {"Off-cycle", each List.Sum(Table.SelectRows(_, each [Action] = "Off-cycle")[Amount]), Currency.Type},
+				        {"Returns", each List.Sum(Table.SelectRows(_, each [Action] = "Return")[Amount]), Currency.Type}}),
+				    DepLife = Table.Group(Table.SelectRows(#"Fact Ledger Detail", each [Account Number] = 3), Keys, {{"Dependent Life", each List.Sum([Debit]), Currency.Type}}),
+				    GLBilled = Table.Group(Table.SelectRows(#"Fact Ledger Detail", each [Account Number] <> 3), Keys, {{"GL Billed", each List.Sum([Debit]), Currency.Type}}),
+				    LastBilled = Table.Group(#"Fact Billing", {"Person Number"}, {{"Last Billed Month", each List.Max([Report Month]), type date}}),
+				    AllKeys = Table.Distinct(Table.Combine({Table.SelectColumns(Billed, Keys), Table.SelectColumns(Drafted, Keys), Table.SelectColumns(Logged, Keys), Table.SelectColumns(DepLife, Keys)})),
+				    J1 = Table.ExpandTableColumn(Table.NestedJoin(AllKeys, Keys, Billed, Keys, "B", JoinKind.LeftOuter), "B", {"Billed", "Worker Type", "Payment Method"}),
+				    J2 = Table.ExpandTableColumn(Table.NestedJoin(J1, Keys, Drafted, Keys, "D", JoinKind.LeftOuter), "D", {"Drafted"}),
+				    J3 = Table.ExpandTableColumn(Table.NestedJoin(J2, Keys, Logged, Keys, "L", JoinKind.LeftOuter), "L", {"Log Paid", "Off-cycle", "Returns"}),
+				    J4a = Table.ExpandTableColumn(Table.NestedJoin(J3, Keys, DepLife, Keys, "G", JoinKind.LeftOuter), "G", {"Dependent Life"}),
+				    J4b = Table.ExpandTableColumn(Table.NestedJoin(J4a, Keys, GLBilled, Keys, "H", JoinKind.LeftOuter), "H", {"GL Billed"}),
+				    J4 = Table.ExpandTableColumn(Table.NestedJoin(J4b, {"Person Number"}, LastBilled, {"Person Number"}, "LB", JoinKind.LeftOuter), "LB", {"Last Billed Month"}),
+				    // Months with no billing row (drafted after removal, or next year's draft) take the person's last known type and drafter
+				    Known = Table.Distinct(Table.Sort(Table.SelectColumns(Billed, {"Person Number", "Report Month", "Worker Type", "Payment Method"}), {{"Report Month", Order.Descending}}), {"Person Number"}),
+				    J5 = Table.ExpandTableColumn(Table.NestedJoin(J4, {"Person Number"}, Known, {"Person Number"}, "K", JoinKind.LeftOuter), "K", {"Worker Type", "Payment Method"}, {"Known Type", "Known Drafter"}),
+				    Type2 = Table.AddColumn(J5, "WT", each if [Worker Type] = null then [Known Type] else [Worker Type], type text),
+				    Drafter2 = Table.AddColumn(Type2, "PD", each if [Payment Method] = null then [Known Drafter] else [Payment Method], type text),
+				    Back = Table.RenameColumns(Table.RemoveColumns(Drafter2, {"Worker Type", "Payment Method", "Known Type", "Known Drafter"}), {{"WT", "Worker Type"}, {"PD", "Payment Method"}}),
+				    Zeros = Table.ReplaceValue(Back, null, 0, Replacer.ReplaceValue, {"Billed", "Drafted", "Log Paid", "Off-cycle", "Returns", "Dependent Life", "GL Billed"}),
+				    Paid = Table.AddColumn(Zeros, "Paid", each [Drafted] + [Log Paid] + [#"Off-cycle"] + [Returns], Currency.Type),
+				    Difference = Table.AddColumn(Paid, "Difference", each [Paid] - [Billed], Currency.Type),
+				    Account = Table.AddColumn(Difference, "Account Number", each if [Worker Type] = "Retiree" then 1 else 2, Int64.Type),
+				    Typed = Table.TransformColumnTypes(Account, {{"Billed", Currency.Type}, {"Drafted", Currency.Type}, {"Log Paid", Currency.Type}, {"Off-cycle", Currency.Type}, {"Returns", Currency.Type}, {"Dependent Life", Currency.Type}, {"GL Billed", Currency.Type}, {"Last Billed Month", type date}})
+				in
+				    Typed

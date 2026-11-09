@@ -1,0 +1,38 @@
+table 'Dim Dependent'
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'Dependent First Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dependent First Name
+
+	column 'Dependent Last Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dependent Last Name
+
+	column 'Relationship'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Relationship
+
+	column 'Date of Birth'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Date of Birth
+
+	partition 'Dim Dependent' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\Dependents.xlsx"), true),
+				    Sheet = Source{[Item = "Dependents", Kind = "Sheet"]}[Data],
+				    Typed = Table.TransformColumnTypes(Sheet, {{"Person Number", Int64.Type}, {"Date of Birth", type date}})
+				in
+				    Typed

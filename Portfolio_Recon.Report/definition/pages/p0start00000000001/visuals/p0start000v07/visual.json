@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p0start000v07",
+  "position": {
+    "x": 648,
+    "y": 206,
+    "z": 700,
+    "width": 616,
+    "height": 498,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Tips",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Use the dropdowns at the top right of each page. The grey line under the title always says what you are looking at.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Hold Ctrl to pick more than one item in a dropdown.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Dollar amounts in (parentheses) are credits or negatives.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Click a cause or a month in any table to filter the rest of the page. Click it again to clear.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Hover over a table and use Focus mode (the square icon) to see it full screen.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Vendor 1 and Vendor 2 draft mid-month for next month's premium. A removal found after the draft still gets drafted, and the payer is refunded.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Medicare starts the 1st of the month a person turns 65; a child ages out the month after turning 26.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

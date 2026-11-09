@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2tieouts0v07",
+  "position": {
+    "x": 964,
+    "y": 124,
+    "z": 700,
+    "width": 300,
+    "height": 580,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this page",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Every column should read $0.00 except Checks vs log.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Detail vs billing not $0.00: someone's costing isn't keyed, so the GL is missing billing. See Exceptions.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Checks vs log is rarely zero: a check logged late in the month posts a few days later, in the next month.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "A December difference is checks that post in January 2026.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Vendor deposits are matched by draft month: Vendor 1 and 2 draft mid-month for next month's premium.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Account filters billing and detail; vendor ties always show the whole deposit.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

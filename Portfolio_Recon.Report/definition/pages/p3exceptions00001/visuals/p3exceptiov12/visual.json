@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3exceptiov12",
+  "position": {
+    "x": 16,
+    "y": 544,
+    "z": 1200,
+    "width": 380,
+    "height": 168,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this page",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Only rows that need action are listed.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Work by cause, then follow Next step.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Costing not keyed: the GL is missing billing; make a manual entry.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Retro-canceled: post the reversal for the unpaid months.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

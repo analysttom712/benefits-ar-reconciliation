@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p1rollforwv10",
+  "position": {
+    "x": 644,
+    "y": 644,
+    "z": 1000,
+    "width": 620,
+    "height": 72,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Good to know",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Credits show in (parentheses). Retirees open at ($500.00) and close at $2,000.00.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#2F6B4F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Division doesn't apply here: the GL has no person detail.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#3B4A42"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+table 'Dim Month'
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+	column 'Month'
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Sort'
+
+	column 'Month Sort'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Sort]
+		isHidden
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	partition 'Dim Month' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    FILTER ( CALENDAR ( DATE ( 2024, 12, 1 ), DATE ( 2026, 1, 1 ) ), DAY ( [Date] ) = 1 ),
+				    "Month Start", [Date],
+				    "Month", FORMAT ( [Date], "mmm yyyy" ),
+				    "Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Year", YEAR ( [Date] )
+				)

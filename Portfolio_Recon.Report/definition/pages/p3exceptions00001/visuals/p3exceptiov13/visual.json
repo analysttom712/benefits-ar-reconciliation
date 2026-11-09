@@ -1,0 +1,219 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3exceptiov13",
+  "position": {
+    "x": 412,
+    "y": 236,
+    "z": 1300,
+    "width": 852,
+    "height": 468,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Person Number"
+                }
+              },
+              "queryRef": "Fact Person Month.Person Number",
+              "nativeQueryRef": "Person Number",
+              "displayName": "Person"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Person"
+                    }
+                  },
+                  "Property": "Last Name"
+                }
+              },
+              "queryRef": "Dim Person.Last Name",
+              "nativeQueryRef": "Last Name",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Report Month"
+                }
+              },
+              "queryRef": "Fact Person Month.Report Month",
+              "nativeQueryRef": "Report Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Cause"
+                }
+              },
+              "queryRef": "Fact Person Month.Cause",
+              "nativeQueryRef": "Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Billed"
+                }
+              },
+              "queryRef": "Fact Person Month.Billed",
+              "nativeQueryRef": "Billed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Paid"
+                }
+              },
+              "queryRef": "Fact Person Month.Paid",
+              "nativeQueryRef": "Paid"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Difference"
+                }
+              },
+              "queryRef": "Fact Person Month.Difference",
+              "nativeQueryRef": "Difference",
+              "displayName": "Diff."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Person Month"
+                    }
+                  },
+                  "Property": "Next Step"
+                }
+              },
+              "queryRef": "Fact Person Month.Next Step",
+              "nativeQueryRef": "Next Step"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every exception, with its next step'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "needsaction",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact Person Month"
+              }
+            },
+            "Property": "Needs Action"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Fact Person Month",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Needs Action"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Yes'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

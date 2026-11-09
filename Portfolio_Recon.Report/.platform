@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Portfolio_Recon"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ce95ea61-a41c-4760-8fc2-c43863ae348d"
+  }
+}

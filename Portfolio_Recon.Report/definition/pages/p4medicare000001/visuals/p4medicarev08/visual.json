@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4medicarev08",
+  "position": {
+    "x": 648,
+    "y": 224,
+    "z": 800,
+    "width": 616,
+    "height": 400,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Person Number"
+                }
+              },
+              "queryRef": "Fact Billing.Person Number",
+              "nativeQueryRef": "Person Number",
+              "displayName": "Person"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Last Name"
+                }
+              },
+              "queryRef": "Fact Billing.Last Name",
+              "nativeQueryRef": "Last Name",
+              "displayName": "Last name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Report Month"
+                }
+              },
+              "queryRef": "Fact Billing.Report Month",
+              "nativeQueryRef": "Report Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Dental"
+                }
+              },
+              "queryRef": "Fact Billing.Dental",
+              "nativeQueryRef": "Dental",
+              "displayName": "Dental billed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Total Premium"
+                }
+              },
+              "queryRef": "Fact Billing.Total Premium",
+              "nativeQueryRef": "Total Premium",
+              "displayName": "Total billed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late dependent age-outs'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "lateage",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact Billing"
+              }
+            },
+            "Property": "Late Age-Out"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Fact Billing",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Late Age-Out"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Yes'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

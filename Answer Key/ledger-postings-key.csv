@@ -1,0 +1,33 @@
+Synthetic,Item,Transaction ID,Post Number,Accounting Date,Account,Description,Amount,Note
+Yes,Cutoff,TX000408,2509-0002,2025-09-02,2,Check deposit,859.35,"received 08/22, posted 09/02: in the September file, not August"
+Yes,Cutoff,TX000505,2511-0002,2025-11-01,2,Check deposit,1718.7,"received 10/25, posted 11/01: in the November file, not October"
+Yes,Cutoff,TX000199,2505-0002,2025-05-02,1,Check deposit,2320.5,"received 04/22, posted 05/02: in the May file, not April"
+Yes,Cutoff,TX000052,2502-0002,2025-02-02,1,Check deposit,1815.0,"received 01/27, posted 02/02: in the February file, not January"
+Yes,Mispost,TX000134,2503-0025,2025-03-20,1,Check deposit,816.0,"COBRA check batch posted to account 1, never corrected"
+Yes,Mispost,TX000228,2505-0025,2025-05-17,1,Deposit - Vendor 1,12.0,$12.00 of May dependent life went to the retiree account; account 3 looks unpaid but isn't
+Yes,Mispost,TX000480,2510-0019,2025-10-17,1,Deposit - Vendor 1,12.0,$12.00 of October dependent life went to the retiree account; account 3 looks unpaid but isn't
+Yes,Mispost,TX000449,2509-0032,2025-09-24,2,Off-cycle,705.0,"retiree payment posted to account 2, never corrected"
+Yes,Costing not keyed,TX000097,2503-0001,2025-03-01,1,Premium billing,170.0,person 69458: March to April billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000145,2504-0001,2025-04-01,1,Premium billing,170.0,person 99454: April to July billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000453,2510-0001,2025-10-01,1,Premium billing,170.0,person 99059: October to November billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000405,2509-0001,2025-09-01,1,Premium billing,127.5,person 6527: September to November billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000049,2502-0001,2025-02-01,1,Premium billing,2467.5,person 76287: February to April billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000353,2508-0001,2025-08-01,1,Premium billing,127.5,person 79040: August to October billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000145,2504-0001,2025-04-01,1,Premium billing,85.0,person 65313: April to May billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000353,2508-0001,2025-08-01,1,Premium billing,170.0,person 69426: August to September billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000196,2505-0001,2025-05-01,1,Premium billing,127.5,person 67796: May to July billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000405,2509-0001,2025-09-01,1,Premium billing,3290.0,person 17836: September to December billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000502,2511-0001,2025-11-01,1,Premium billing,4556.0,person 10475: November to December billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000196,2505-0001,2025-05-01,1,Premium billing,4935.0,person 93131: May to July billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000003,2501-0002,2025-01-01,1,Premium billing,85.0,person 41628: January to February billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000145,2504-0001,2025-04-01,1,Premium billing,255.0,person 73211: April to June billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000049,2502-0001,2025-02-01,1,Premium billing,1410.0,person 58683: February to May billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000049,2502-0001,2025-02-01,1,Premium billing,1057.5,person 42433: February to April billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000097,2503-0001,2025-03-01,1,Premium billing,170.0,person 36557: March to April billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Costing not keyed,TX000302,2507-0001,2025-07-01,1,Premium billing,1410.0,person 85838: July to October billed on Premium Billing but missing from the ledger; manual entry needed
+Yes,Cutoff (year-end),,,,1,Check deposit,960.0,"received 12/27/2025, posts 01/03/2026: not in any 2025 file (not in a 2025 file)"
+Yes,Short pay,TX000572,2512-0014,2025-12-12,1,Check deposit,26.0,person 84846 paid 26.00 less than billed in December
+Yes,Ending balance 12/31/2025,,,,1,,2000.0,"debit if positive, credit if negative"
+Yes,Ending balance 12/31/2025,,,,2,,2150.85,"debit if positive, credit if negative"
+Yes,Ending balance 12/31/2025,,,,3,,24.0,"debit if positive, credit if negative"
+Yes,Accidental draft,TX000306,2507-0002,2025-07-03,2,Deposit - Internal ACH,859.35,"person 42020 (COBRA, pays by check) drafted in July; returned August"

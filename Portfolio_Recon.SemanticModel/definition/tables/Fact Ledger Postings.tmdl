@@ -1,0 +1,73 @@
+table 'Fact Ledger Postings'
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	column 'Transaction ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Transaction ID
+
+	column 'Post Number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Post Number
+
+	column 'Accounting Date'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Accounting Date
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Account Number
+
+	column 'Description'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+	column 'Debit'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Debit
+
+	column 'Credit'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Credit
+
+	column 'Entry Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Entry Group
+
+	column 'Deposit Source'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Deposit Source
+
+	partition 'Fact Ledger Postings' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadFolder("Ledger Postings", "Ledger Postings"),
+				    Zeros = Table.ReplaceValue(Source, null, 0, Replacer.ReplaceValue, {"Debit", "Credit"}),
+				    Typed = Table.TransformColumnTypes(Zeros, {{"Accounting Date", type date}, {"Account Number", Int64.Type}, {"Debit", Currency.Type}, {"Credit", Currency.Type}}),
+				    Group = Table.AddColumn(Typed, "Entry Group", each
+				        if [Description] = "Premium billing" then "Billing"
+				        else if Text.StartsWith([Description], "Deposit - ") then "Deposits"
+				        else if [Description] = "Check deposit" then "Checks"
+				        else if Text.StartsWith([Description], "Retro") then "Retro adjustments"
+				        else [Description], type text),
+				    Source2 = Table.AddColumn(Group, "Deposit Source", each if Text.StartsWith([Description], "Deposit - ") then Text.AfterDelimiter([Description], "Deposit - ") else null, type text)
+				in
+				    Source2

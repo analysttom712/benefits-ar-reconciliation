@@ -1,0 +1,12 @@
+# Power BI local files: cache, editor and machine settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+# Never publish a .pbix (binary, may hold data from elsewhere)
+*.pbix
+# Python and Office temp files
+__pycache__/
+*.pyc
+~$*
+# Built by Python/run_reports.py: the database and report CSVs
+Output/

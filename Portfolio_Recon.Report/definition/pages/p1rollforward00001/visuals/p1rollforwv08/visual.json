@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p1rollforwv08",
+  "position": {
+    "x": 16,
+    "y": 216,
+    "z": 800,
+    "width": 1248,
+    "height": 420,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Month"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Dim Month.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Opening Balance"
+                }
+              },
+              "queryRef": "_Measures.Opening Balance",
+              "nativeQueryRef": "Opening Balance",
+              "displayName": "Opening"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Billing"
+                }
+              },
+              "queryRef": "_Measures.RF Billing",
+              "nativeQueryRef": "RF Billing",
+              "displayName": "Billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Deposits"
+                }
+              },
+              "queryRef": "_Measures.RF Deposits",
+              "nativeQueryRef": "RF Deposits",
+              "displayName": "Deposits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Checks"
+                }
+              },
+              "queryRef": "_Measures.RF Checks",
+              "nativeQueryRef": "RF Checks",
+              "displayName": "Checks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Off-cycle"
+                }
+              },
+              "queryRef": "_Measures.RF Off-cycle",
+              "nativeQueryRef": "RF Off-cycle",
+              "displayName": "Off-cycle"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Returns"
+                }
+              },
+              "queryRef": "_Measures.RF Returns",
+              "nativeQueryRef": "RF Returns",
+              "displayName": "Returns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Refunds"
+                }
+              },
+              "queryRef": "_Measures.RF Refunds",
+              "nativeQueryRef": "RF Refunds",
+              "displayName": "Refunds"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Retro adjustments"
+                }
+              },
+              "queryRef": "_Measures.RF Retro adjustments",
+              "nativeQueryRef": "RF Retro adjustments",
+              "displayName": "Retro adj."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Reclass"
+                }
+              },
+              "queryRef": "_Measures.RF Reclass",
+              "nativeQueryRef": "RF Reclass",
+              "displayName": "Reclass"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ending Balance"
+                }
+              },
+              "queryRef": "_Measures.Ending Balance",
+              "nativeQueryRef": "Ending Balance",
+              "displayName": "Ending"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "RF Check (should be 0)"
+                }
+              },
+              "queryRef": "_Measures.RF Check (should be 0)",
+              "nativeQueryRef": "RF Check (should be 0)",
+              "displayName": "Check"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Opening, activity by type and ending, by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

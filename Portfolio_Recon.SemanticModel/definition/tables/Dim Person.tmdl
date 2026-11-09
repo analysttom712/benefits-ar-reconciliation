@@ -1,0 +1,76 @@
+table 'Dim Person'
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'First Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: First Name
+
+	column 'Last Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Name
+
+	column 'Region'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Division'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Division
+
+	column 'Legal Entity'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Legal Entity
+
+	column 'Business Unit'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+	column 'Most Recent Hire Date'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Most Recent Hire Date
+
+	column 'Date of Birth'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Date of Birth
+
+	column 'Date of Death'
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		summarizeBy: none
+		sourceColumn: Date of Death
+
+	column 'Employee Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Employee Status
+
+	partition 'Dim Person' = m
+		mode: import
+		source =
+				// One row per person: their most recent payroll relationship decides region and division.
+				// SSN is dropped on purpose: the report never needs it.
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\Worker List.xlsx"), true),
+				    Sheet = Source{[Item = "Worker List", Kind = "Sheet"]}[Data],
+				    Typed = Table.TransformColumnTypes(Sheet, {{"Person Number", Int64.Type}, {"Region", Int64.Type}, {"Most Recent Hire Date", type date}, {"Date of Birth", type date}, {"Date of Death", type date}}),
+				    Latest = Table.Buffer(Table.Sort(Typed, {{"Person Number", Order.Ascending}, {"Most Recent Hire Date", Order.Descending}})),
+				    OnePerPerson = Table.Distinct(Latest, {"Person Number"}),
+				    Kept = Table.SelectColumns(OnePerPerson, {"Person Number", "First Name", "Last Name", "Region", "Division", "Legal Entity", "Business Unit", "Most Recent Hire Date", "Date of Birth", "Date of Death", "Employee Status"})
+				in
+				    Kept

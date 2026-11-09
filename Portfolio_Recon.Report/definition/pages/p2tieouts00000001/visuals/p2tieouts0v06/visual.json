@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p2tieouts0v06",
+  "position": {
+    "x": 16,
+    "y": 532,
+    "z": 600,
+    "width": 932,
+    "height": 180,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Account"
+                    }
+                  },
+                  "Property": "Account"
+                }
+              },
+              "queryRef": "Dim Account.Account",
+              "nativeQueryRef": "Account"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: billing vs ledger detail"
+                }
+              },
+              "queryRef": "_Measures.Tie: billing vs ledger detail",
+              "nativeQueryRef": "Tie: billing vs ledger detail",
+              "displayName": "Billing vs detail"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tie: ledger detail vs billing"
+                }
+              },
+              "queryRef": "_Measures.Tie: ledger detail vs billing",
+              "nativeQueryRef": "Tie: ledger detail vs billing",
+              "displayName": "Detail vs billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ending Balance"
+                }
+              },
+              "queryRef": "_Measures.Ending Balance",
+              "nativeQueryRef": "Ending Balance",
+              "displayName": "Ending balance"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By account, for the months selected'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,239 @@
+table '_Measures'
+
+	measure 'GL Debit' = SUM ( 'Fact Ledger Postings'[Debit] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	measure 'GL Credit' = SUM ( 'Fact Ledger Postings'[Credit] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	/// Debits minus credits, to the cent: positive is a debit balance
+	measure 'GL Net' = ROUND ( [GL Debit] - [GL Credit], 2 )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	/// Running balance through the last month in view, including the beginning balance
+	measure 'Ending Balance' =
+			CALCULATE (
+			    [GL Net],
+			    FILTER ( ALL ( 'Dim Month' ), 'Dim Month'[Month Start] <= MAX ( 'Dim Month'[Month Start] ) )
+			)
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	measure 'Period Activity' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] <> "Beginning balance" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	measure 'Opening Balance' = [Ending Balance] - [Period Activity]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Balances
+
+	measure 'RF Billing' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Billing" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Deposits' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Deposits" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Checks' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Checks" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Off-cycle' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Off-cycle" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Returns' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Return" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Refunds' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Refund" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Retro adjustments' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Retro adjustments" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'RF Reclass' = CALCULATE ( [GL Net], 'Fact Ledger Postings'[Entry Group] = "Reclass" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	/// Opening + every entry group - ending: anything but 0 means an entry type is missing
+	measure 'RF Check (should be 0)' = [Opening Balance] + [RF Billing] + [RF Deposits] + [RF Checks] + [RF Off-cycle] + [RF Returns] + [RF Refunds] + [RF Retro adjustments] + [RF Reclass] - [Ending Balance]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Roll-forward
+
+	measure 'Billed' = SUM ( 'Fact Billing'[Total Premium] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Drafted Received' = SUM ( 'Fact Receipts'[Premium Received] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Checks Logged' = CALCULATE ( SUM ( 'Fact Payment Log'[Amount] ), 'Fact Payment Log'[Action] = "Check" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Off-cycle Logged' = CALCULATE ( SUM ( 'Fact Payment Log'[Amount] ), 'Fact Payment Log'[Action] = "Off-cycle" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Returns Logged' = CALCULATE ( SUM ( 'Fact Payment Log'[Amount] ), 'Fact Payment Log'[Action] = "Return" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Refunds Issued' = - CALCULATE ( SUM ( 'Fact Payment Log'[Amount] ), 'Fact Payment Log'[Action] = "Refund" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	measure 'Ledger Detail Debits' = SUM ( 'Fact Ledger Detail'[Debit] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Billing and payments
+
+	/// Billing journal against the per-person ledger detail, by account and month
+	measure 'Tie: billing vs ledger detail' = [RF Billing] - [Ledger Detail Debits]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	/// Accounts 1 and 2 against Premium Billing; dependent life (3) is not on Premium Billing
+	measure 'Tie: ledger detail vs billing' = CALCULATE ( [Ledger Detail Debits], 'Fact Ledger Detail'[Account Number] <> 3 ) - [Billed]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	/// The Vendor 1 lump deposit in the GL against the Vendor 1 receipt report, by draft month
+	measure 'Tie: Vendor 1 deposit vs receipts' =
+			CALCULATE ( [GL Credit], 'Fact Ledger Postings'[Deposit Source] = "Vendor 1", REMOVEFILTERS ( 'Dim Account' ) )
+			    - CALCULATE (
+			        [Drafted Received],
+			        'Fact Receipts'[Source] = "Vendor 1",
+			        REMOVEFILTERS ( 'Dim Month' ),
+			        TREATAS ( VALUES ( 'Dim Month'[Month Start] ), 'Fact Receipts'[Draft Month] )
+			    )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	/// The Vendor 2 lump deposit in the GL against the Vendor 2 receipt report, by draft month
+	measure 'Tie: Vendor 2 deposit vs receipts' =
+			CALCULATE ( [GL Credit], 'Fact Ledger Postings'[Deposit Source] = "Vendor 2", REMOVEFILTERS ( 'Dim Account' ) )
+			    - CALCULATE (
+			        [Drafted Received],
+			        'Fact Receipts'[Source] = "Vendor 2",
+			        REMOVEFILTERS ( 'Dim Month' ),
+			        TREATAS ( VALUES ( 'Dim Month'[Month Start] ), 'Fact Receipts'[Draft Month] )
+			    )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	/// The Internal ACH lump deposit in the GL against the Internal ACH receipt report, by draft month
+	measure 'Tie: Internal ACH deposit vs receipts' =
+			CALCULATE ( [GL Credit], 'Fact Ledger Postings'[Deposit Source] = "Internal ACH", REMOVEFILTERS ( 'Dim Account' ) )
+			    - CALCULATE (
+			        [Drafted Received],
+			        'Fact Receipts'[Source] = "Internal ACH",
+			        REMOVEFILTERS ( 'Dim Month' ),
+			        TREATAS ( VALUES ( 'Dim Month'[Month Start] ), 'Fact Receipts'[Draft Month] )
+			    )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	/// Checks posted in the GL against checks logged, by month: differences are cutoff timing or misposts
+	measure 'Tie: check deposits vs payment log' = - [RF Checks] - [Checks Logged]
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Tie-outs
+
+	measure 'Exceptions' = CALCULATE ( COUNTROWS ( 'Fact Person Month' ), 'Fact Person Month'[Needs Action] = "Yes" )
+		formatString: #,0
+		displayFolder: Exceptions
+
+	measure 'Exception Amount' = CALCULATE ( SUM ( 'Fact Person Month'[Difference] ), 'Fact Person Month'[Needs Action] = "Yes" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Exceptions
+
+	/// Premium billed for months after the date of death
+	measure 'Billed After Death' = CALCULATE ( SUM ( 'Fact Person Month'[Billed] ), 'Fact Person Month'[Cause] = "Billed after death" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Exceptions
+
+	/// What was actually collected for those months: owed back to the estate
+	measure 'Collected After Death' = CALCULATE ( SUM ( 'Fact Person Month'[Paid] ), 'Fact Person Month'[Cause] = "Billed after death" )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Exceptions
+
+	measure 'Late Medicare Rows' = CALCULATE ( COUNTROWS ( 'Fact Billing' ), 'Fact Billing'[Late Medicare Change] = "Yes" )
+		formatString: #,0
+		displayFolder: Exceptions
+
+	measure 'Late Age-Out Rows' = CALCULATE ( COUNTROWS ( 'Fact Billing' ), 'Fact Billing'[Late Age-Out] = "Yes" )
+		formatString: #,0
+		displayFolder: Exceptions
+
+	/// Dynamic page subheader that reads the account, division, month and cause slicers
+	measure 'Subheader' =
+			// What the page is showing, built from the slicers: "1 Retiree  |  All divisions  |  Mar 2025 - Jun 2025"
+			VAR Acct =
+			    IF (
+			        ISFILTERED ( 'Dim Account'[Account] ),
+			        CONCATENATEX ( VALUES ( 'Dim Account'[Account] ), 'Dim Account'[Account], ", ", 'Dim Account'[Account] ),
+			        "All accounts"
+			    )
+			VAR Divs = COUNTROWS ( VALUES ( 'Dim Person'[Division] ) )
+			VAR Div =
+			    IF (
+			        ISFILTERED ( 'Dim Person'[Division] ),
+			        IF ( Divs > 3, Divs & " divisions", CONCATENATEX ( VALUES ( 'Dim Person'[Division] ), 'Dim Person'[Division], ", ", 'Dim Person'[Division] ) ),
+			        "All divisions"
+			    )
+			VAR FirstMonth = MIN ( 'Dim Month'[Month Start] )
+			VAR LastMonth = MAX ( 'Dim Month'[Month Start] )
+			VAR Months =
+			    IF (
+			        ISFILTERED ( 'Dim Month'[Month] ),
+			        IF ( FirstMonth = LastMonth, FORMAT ( FirstMonth, "mmm yyyy" ), FORMAT ( FirstMonth, "mmm yyyy" ) & " - " & FORMAT ( LastMonth, "mmm yyyy" ) ),
+			        "Jan 2025 - Dec 2025"
+			    )
+			VAR Causes =
+			    IF (
+			        ISFILTERED ( 'Fact Person Month'[Cause] ),
+			        "  |  " & CONCATENATEX ( VALUES ( 'Fact Person Month'[Cause] ), 'Fact Person Month'[Cause], ", ", 'Fact Person Month'[Cause] ),
+			        ""
+			    )
+			RETURN
+			    Acct & "  |  " & Div & "  |  " & Months & Causes
+		displayFolder: Display
+
+	measure 'Rows: Premium Billing' = COUNTROWS ( 'Fact Billing' )
+		formatString: #,0
+		displayFolder: Load checks
+
+	measure 'Rows: Receipts' = COUNTROWS ( 'Fact Receipts' )
+		formatString: #,0
+		displayFolder: Load checks
+
+	measure 'Rows: Ledger Detail' = COUNTROWS ( 'Fact Ledger Detail' )
+		formatString: #,0
+		displayFolder: Load checks
+
+	measure 'Rows: Ledger Postings' = COUNTROWS ( 'Fact Ledger Postings' )
+		formatString: #,0
+		displayFolder: Load checks
+
+	measure 'Rows: Payment Log' = COUNTROWS ( 'Fact Payment Log' )
+		formatString: #,0
+		displayFolder: Load checks
+
+	column 'Placeholder'
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+		isHidden
+
+	partition '_Measures' = calculated
+		mode: import
+		source =
+				ROW ( "Placeholder", BLANK () )

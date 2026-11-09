@@ -1,0 +1,39 @@
+table 'Fact Ledger Detail'
+
+	column 'Report Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: Report Month
+
+	column 'Person Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Person Number
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Account Number
+
+	column 'Business Unit'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+	column 'Debit'
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		summarizeBy: sum
+		sourceColumn: Debit
+
+	partition 'Fact Ledger Detail' = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadFolder("Ledger Detail", "Ledger Detail"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Person Number", Int64.Type}, {"Account Number", Int64.Type}, {"Debit", Currency.Type}})
+				in
+				    Typed

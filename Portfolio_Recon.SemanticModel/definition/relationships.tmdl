@@ -1,0 +1,67 @@
+relationship bs_person
+	fromColumn: 'Fact Billing'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'
+
+relationship bs_month
+	fromColumn: 'Fact Billing'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship bs_account
+	fromColumn: 'Fact Billing'.'Account Number'
+	toColumn: 'Dim Account'.'Account Number'
+
+relationship rc_person
+	fromColumn: 'Fact Receipts'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'
+
+relationship rc_month
+	fromColumn: 'Fact Receipts'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship log_person
+	fromColumn: 'Fact Payment Log'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'
+
+relationship log_month
+	fromColumn: 'Fact Payment Log'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship log_account
+	fromColumn: 'Fact Payment Log'.'Account Number Affected'
+	toColumn: 'Dim Account'.'Account Number'
+
+relationship gld_person
+	fromColumn: 'Fact Ledger Detail'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'
+
+relationship gld_month
+	fromColumn: 'Fact Ledger Detail'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship gld_account
+	fromColumn: 'Fact Ledger Detail'.'Account Number'
+	toColumn: 'Dim Account'.'Account Number'
+
+relationship glr_month
+	fromColumn: 'Fact Ledger Postings'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship glr_account
+	fromColumn: 'Fact Ledger Postings'.'Account Number'
+	toColumn: 'Dim Account'.'Account Number'
+
+relationship pm_person
+	fromColumn: 'Fact Person Month'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'
+
+relationship pm_month
+	fromColumn: 'Fact Person Month'.'Report Month'
+	toColumn: 'Dim Month'.'Month Start'
+
+relationship pm_account
+	fromColumn: 'Fact Person Month'.'Account Number'
+	toColumn: 'Dim Account'.'Account Number'
+
+relationship dep_person
+	fromColumn: 'Dim Dependent'.'Person Number'
+	toColumn: 'Dim Person'.'Person Number'

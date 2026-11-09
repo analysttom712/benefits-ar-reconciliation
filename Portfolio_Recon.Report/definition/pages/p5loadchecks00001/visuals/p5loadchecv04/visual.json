@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p5loadchecv04",
+  "position": {
+    "x": 16,
+    "y": 124,
+    "z": 400,
+    "width": 932,
+    "height": 580,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Month"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Dim Month.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rows: Premium Billing"
+                }
+              },
+              "queryRef": "_Measures.Rows: Premium Billing",
+              "nativeQueryRef": "Rows: Premium Billing",
+              "displayName": "Premium Billing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rows: Receipts"
+                }
+              },
+              "queryRef": "_Measures.Rows: Receipts",
+              "nativeQueryRef": "Rows: Receipts",
+              "displayName": "Receipts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rows: Ledger Detail"
+                }
+              },
+              "queryRef": "_Measures.Rows: Ledger Detail",
+              "nativeQueryRef": "Rows: Ledger Detail",
+              "displayName": "Ledger Detail"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rows: Ledger Postings"
+                }
+              },
+              "queryRef": "_Measures.Rows: Ledger Postings",
+              "nativeQueryRef": "Rows: Ledger Postings",
+              "displayName": "Ledger Postings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rows: Payment Log"
+                }
+              },
+              "queryRef": "_Measures.Rows: Payment Log",
+              "nativeQueryRef": "Rows: Payment Log",
+              "displayName": "Payment Log"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rows loaded per report per month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4medicarev07",
+  "position": {
+    "x": 16,
+    "y": 224,
+    "z": 700,
+    "width": 616,
+    "height": 400,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Person Number"
+                }
+              },
+              "queryRef": "Fact Billing.Person Number",
+              "nativeQueryRef": "Person Number",
+              "displayName": "Person"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Last Name"
+                }
+              },
+              "queryRef": "Fact Billing.Last Name",
+              "nativeQueryRef": "Last Name",
+              "displayName": "Last name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Report Month"
+                }
+              },
+              "queryRef": "Fact Billing.Report Month",
+              "nativeQueryRef": "Report Month",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Age at Effective Date"
+                }
+              },
+              "queryRef": "Fact Billing.Age at Effective Date",
+              "nativeQueryRef": "Age at Effective Date",
+              "displayName": "Age"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact Billing"
+                    }
+                  },
+                  "Property": "Medical"
+                }
+              },
+              "queryRef": "Fact Billing.Medical",
+              "nativeQueryRef": "Medical",
+              "displayName": "Medical billed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late Medicare changes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "latemed",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact Billing"
+              }
+            },
+            "Property": "Late Medicare Change"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Fact Billing",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Late Medicare Change"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Yes'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
