@@ -23,6 +23,20 @@ A star schema with four dimensions: Dim Person, Dim Month, Dim Account and Dim D
 
 `Answer Key/` lists every problem planted in the exercise: late-reported deaths, late Medicare and age-out changes, vendor drafts after a removal, cutoff timing, misposts, premiums missing from the ledger because costing wasn't keyed, and retro cancellations that were never reversed. Use it to check the model's results.
 
+## What the business should do
+
+The reconciliation flagged 157 person-months for action across 2025. Most of the dollars come from three process gaps, not one-off mistakes, so the fixes below are listed by the dollars they cover. All amounts come from `Output/reports/` and are synthetic. They show scale and priority, not any real employer's results.
+
+1. **Check that costing is keyed when someone enrolls.** $20,783.50 was billed to 18 people over 51 person-months but never reached the ledger, because costing wasn't set up. Members paid, so the shortfall sits only in the ledger. Compare the billing report with ledger detail every month. That tie-out showed a gap every month in 2025, from $42.50 in January to $3,228.00 in November. A setup miss would have been caught in its first month instead of building up all year.
+2. **Post the reversal in the same month as the retro cancellation.** 27 person-months for 11 people ($19,273.85) were canceled but never reversed. They still read as money owed to us. Treat a cancellation as done only once its reversal has posted.
+3. **Get deaths into the HR system faster.** 24 people were billed for 45 person-months after their date of death ($10,415.00), so refunds are due to estates. Check monthly against a death notification source instead of waiting for a family to call.
+4. **Stop vendor drafts on the day someone is removed.** 18 people were drafted $7,120.00 after removal, and each one is owed a refund. Send removals to the vendors in the same cycle, then confirm the next draft file leaves them out.
+5. **Give collections an owner and a deadline.** There are 6 missed payments ($2,761.00), 8 returned drafts ($2,295.00) and 1 short payment ($26.00). Each needs an owner, a collection attempt and a date to cancel coverage under the plan's rules.
+6. **Schedule Medicare and age-out changes ahead of time.** 5 Medicare rate changes and 7 dependent age-outs were processed late. Birth dates show who turns 65 or 26, so build a 60-day look-ahead list instead of reacting after billing is already wrong.
+7. **Label timing differences so nobody works them as errors.** Some checks post the month after they're logged and clear the next month. December's ($960.00) is checks received in late December that post in January. Note the cutoff in the year-end close.
+
+The load checks found no data problems: every file matched its own totals, every receipt matched one person, and there were no duplicates or overlaps. The gaps are in the process, not the data.
+
 ## How to open
 
 Open `Portfolio_Recon.pbip` in Power BI Desktop. In Transform data, set the `DataFolder` parameter to your copy of the `Data` folder, then refresh.
