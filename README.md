@@ -13,6 +13,12 @@ In a setup like this, vendor reports often arrive as PDFs. `Data/Vendor PDFs/` h
 
 Power BI starts from the cleaned tables. The Python and SQL version starts from the PDFs.
 
+## Model
+
+A star schema with four dimensions: Dim Person, Dim Month, Dim Account and Dim Dependent. Six fact tables hang off them: Fact Billing, Fact Receipts, Fact Payment Log, Fact Ledger Postings, Fact Ledger Detail and Fact Person Month. Fact Person Month brings billed, drafted, paid and GL amounts for each person and month into one row, so every difference has a cause. All totals come from the `_Measures` table.
+
+![Power BI model view: four dimensions, six fact tables and the measures table](Screenshots/model-diagram.png)
+
 ## Answer key
 
 `Answer Key/` lists every problem planted in the exercise: late-reported deaths, late Medicare and age-out changes, vendor drafts after a removal, cutoff timing, misposts, premiums missing from the ledger because costing wasn't keyed, and retro cancellations that were never reversed. Use it to check the model's results.
