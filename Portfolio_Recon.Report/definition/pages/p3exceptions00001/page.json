@@ -61,5 +61,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p3exceptiov11",
+      "target": "p3exceptiov02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3exceptiov13",
+      "target": "p3exceptiov02",
+      "type": "NoFilter"
+    }
+  ]
 }

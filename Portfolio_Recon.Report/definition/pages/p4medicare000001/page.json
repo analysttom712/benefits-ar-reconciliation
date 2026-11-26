@@ -61,5 +61,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p4medicarev07",
+      "target": "p4medicarev02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4medicarev08",
+      "target": "p4medicarev02",
+      "type": "NoFilter"
+    }
+  ]
 }

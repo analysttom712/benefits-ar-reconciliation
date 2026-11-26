@@ -61,5 +61,12 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p5loadchecv04",
+      "target": "p5loadchecv02",
+      "type": "NoFilter"
+    }
+  ]
 }

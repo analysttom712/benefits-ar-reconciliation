@@ -61,5 +61,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p2tieouts0v05",
+      "target": "p2tieouts0v02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2tieouts0v06",
+      "target": "p2tieouts0v02",
+      "type": "NoFilter"
+    }
+  ]
 }

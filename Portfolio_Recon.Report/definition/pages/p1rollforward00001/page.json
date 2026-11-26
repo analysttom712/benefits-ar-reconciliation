@@ -61,5 +61,12 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "p1rollforwv08",
+      "target": "p1rollforwv02",
+      "type": "NoFilter"
+    }
+  ]
 }
